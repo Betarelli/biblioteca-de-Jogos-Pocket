@@ -1,57 +1,122 @@
-# 🎮 Biblioteca de Jogos Pocket | Pocket Game Library
-
-*(🇺🇸 English version below)*
-
-Bem-vindo ao repositório do **Biblioteca de Jogos Pocket**! 
-
-Este é um projeto acadêmico desenvolvido para a disciplina de **01 - Algoritmos e Programação**, sob a orientação do professor Emerson Paduan. O desafio proposto foi criar um software que resolvesse um problema prático da rotina, utilizando a interface do Apache NetBeans, linguagem Java e integração com banco de dados SQL.
-
-A solução escolhida foi um **gerenciador de coleções de jogos e lista de desejos**. O objetivo foi unir a engenharia de software com uma interface limpa e focada na usabilidade (UX), permitindo que o usuário tenha controle total sobre seu catálogo de games.
-
-## 🚀 Funcionalidades (CRUD Completo)
-* 🕹️ **Gestão de Biblioteca:** Cadastro completo e detalhado dos jogos que você já possui.
-* 📊 **Controle de Status:** Organização interativa dos títulos (Finalizado, Jogando ou Vou Jogar).
-* 🛒 **Lista de Desejos (Wishlist):** Uma área dedicada e separada para gerenciar os jogos que você ainda pretende comprar.
-* 🗄️ **Banco de Dados Integrado:** Operações completas de Criação, Leitura, Atualização e Exclusão (CRUD) utilizando SQL de forma segura e eficiente.
-
-## 🛠️ Tecnologias Utilizadas
-* **Linguagem:** Java
-* **Banco de Dados:** SQL
-* **IDE & Ferramentas:** Apache NetBeans, Git, GitHub
-
-## 👥 Créditos (Projeto A3 - Algoritmos e Programação)
-* **Professor Orientador:** Emerson Dos Santos Paduan
-* **Desenvolvedores:**
-  * Rafaela Souza (RA: 12523216394)
-  * Gustavo Betarelli Leite (RA: 12526130738)
-  * Thaís de Melo Alexandre Dell'Oso Prado (RA: 12526156161)
-  * Leonardo Jorge Nobre de Lima (RA: 12526143614)
+<p align="center">
+  <a href="#português-pt-br"><strong>Português (PT-BR)</strong></a> &nbsp;|&nbsp;
+  <a href="#english-en-us"><strong>English (EN-US)</strong></a>
+</p>
 
 ---
 
-*(🇺🇸 English Version)*
+# Português (PT-BR)
 
-Welcome to the **Pocket Game Library** repository!
+## Biblioteca de Jogos Pocket
 
-This is an academic project developed for the **01 - Algorithms and Programming** class, taught by Professor Emerson Paduan. The challenge was to create software that solved a real-world problem using the Apache NetBeans IDE, Java, and SQL database integration.
+Aplicação desktop em **Java (Swing)** integrada a banco de dados relacional **MySQL**, desenvolvida para gerenciar coleções pessoais de jogos e lista de desejos (*wishlist*) com operações completas de **CRUD**.
 
-The chosen solution was a **game collection manager and wishlist**. The goal was to bridge software engineering with a clean, usability-focused (UX) interface, allowing users to have complete control over their gaming catalog.
+Projeto acadêmico da disciplina de **Algoritmos e Programação** (Ciência da Computação — Universidade Anhembi Morumbi), unindo modelagem de banco de dados, programação orientada a objetos e interface focada em usabilidade.
 
-## 🚀 Features (Full CRUD)
-* 🕹️ **Library Management:** Complete and detailed registration of games you already own.
-* 📊 **Status Tracking:** Interactive organization of titles (Finished, Playing, or To Play).
-* 🛒 **Wishlist:** A dedicated, separate area to manage games you intend to buy.
-* 🗄️ **Integrated Database:** Complete Create, Read, Update, and Delete (CRUD) operations using SQL securely and efficiently.
+### Funcionalidades
 
-## 🛠️ Tech Stack & Tools
-* **Language:** Java
-* **Database:** SQL
-* **IDE & Tools:** Apache NetBeans, Git, GitHub
+- **Gestão de Biblioteca:** cadastro, visualização, edição e remoção de títulos com plataforma e gênero.
+- **Lista de Desejos (Wishlist):** separação entre jogos já adquiridos (`Biblioteca`) e desejados (`lista_tipo`).
+- **Controle de Progresso e Favoritos:** acompanhamento do status do jogo (ex.: *Não iniciado*, *Jogando*, *Finalizado*) e marcação de favoritos.
+- **Persistência em Banco Relacional:** operações CRUD integradas ao MySQL via JDBC (`JogoDAO`).
 
-## 👥 Credits (Project A3 - Algorithms and Programming)
-* **Advising Professor:** Emerson Dos Santos Paduan
-* **Developers:**
-  * Rafaela Souza (RA: 12523216394)
-  * Gustavo Betarelli Leite (RA: 12526130738)
-  * Thaís de Melo Alexandre Dell'Oso Prado (RA: 12526156161)
-  * Leonardo Jorge Nobre de Lima (RA: 12526143614)
+### Modelagem do Banco de Dados (`biblioteca_jogos_DB.sql`)
+
+Banco `db_games` com a tabela principal `jogos`:
+
+| Coluna | Tipo | Descrição |
+| :--- | :--- | :--- |
+| `id` | `INT AUTO_INCREMENT PK` | Identificador único do registro |
+| `titulo` | `VARCHAR(100) NOT NULL` | Nome do jogo |
+| `plataforma` | `VARCHAR(50) NOT NULL` | Plataforma (PC, console, etc.) |
+| `genero` | `VARCHAR(50)` | Gênero do título |
+| `lista_tipo` | `VARCHAR(20) NOT NULL` | Classificação (`Biblioteca` ou `Wishlist`) |
+| `favorito` | `TINYINT(1)` | Indicador de favorito (`0` ou `1`) |
+| `progresso` | `VARCHAR(50)` | Status atual de progresso |
+
+### Tecnologias e Estrutura
+
+- **Linguagem & Build:** Java 21, Apache Maven (`pom.xml`)
+- **Interface Gráfica:** Java Swing (construída no Apache NetBeans — `bibliotecaJogos`, `CadastroPopUp`, `CardJogo`, `CreditosPopUp`)
+- **Banco de Dados & Persistência:** MySQL + `mysql-connector-j 8.3.0`, padrão DAO (`Jogo.java`, `JogoDAO.java`)
+- **Versionamento:** Git e GitHub
+
+### Telas da Aplicação
+
+<!-- OPCIONAL: No editor do GitHub, apague esta linha e cole (Ctrl+V) 1 ou 2 prints da interface no NetBeans -->
+
+### Como Executar
+
+1. Instale o **JDK 21+**, **MySQL Server** e **Apache NetBeans** (ou outra IDE com suporte a Maven).
+2. Execute o script `bibliotecaJogos_A3_09-06-2026/biblioteca_jogos_DB.sql` no MySQL para criar o banco `db_games` e a tabela `jogos`.
+3. Ajuste usuário e senha do seu MySQL local na classe de conexão com o banco.
+4. Abra a pasta `bibliotecaJogos_A3_09-06-2026` como projeto Maven no NetBeans e execute a classe principal `bibliotecaJogos`.
+
+### Créditos Acadêmicos
+
+Projeto A3 desenvolvido na disciplina de **Algoritmos e Programação** — Ciência da Computação, **Universidade Anhembi Morumbi**, sob orientação do **Prof. Emerson dos Santos Paduan**.
+
+**Equipe (ordem alfabética):**
+- Gustavo Betarelli Leite
+- Leonardo Jorge Nobre de Lima
+- Rafaela Souza
+- Thaís de Melo Alexandre Dell'Oso Prado
+
+---
+
+# English (EN-US)
+
+## Pocket Game Library
+
+Desktop application built with **Java 21 (Swing)** and a **MySQL** relational database for managing personal game collections and wishlists with full **CRUD** operations.
+
+Academic project for the **Algorithms and Programming** course (Computer Science — Universidade Anhembi Morumbi), combining relational database modeling, object-oriented programming, and a usability-focused desktop UI.
+
+### Features
+
+- **Library Management:** create, view, update, and delete games with platform and genre metadata.
+- **Dedicated Wishlist:** clear separation between owned titles (`Biblioteca`) and desired games (`lista_tipo`).
+- **Progress & Favorites:** track completion status (e.g., *Not started*, *Playing*, *Finished*) and flag favorites.
+- **Relational Persistence:** full CRUD backed by MySQL via JDBC (`JogoDAO`).
+
+### Database Schema (`biblioteca_jogos_DB.sql`)
+
+Database `db_games` with primary table `jogos`:
+
+| Column | Type | Description |
+| :--- | :--- | :--- |
+| `id` | `INT AUTO_INCREMENT PK` | Unique record identifier |
+| `titulo` | `VARCHAR(100) NOT NULL` | Game title |
+| `plataforma` | `VARCHAR(50) NOT NULL` | Platform (PC, console, etc.) |
+| `genero` | `VARCHAR(50)` | Game genre |
+| `lista_tipo` | `VARCHAR(20) NOT NULL` | List category (`Biblioteca` or `Wishlist`) |
+| `favorito` | `TINYINT(1)` | Favorite flag (`0` or `1`) |
+| `progresso` | `VARCHAR(50)` | Current play status |
+
+### Tech Stack & Structure
+
+- **Language & Build:** Java 21, Apache Maven (`pom.xml`)
+- **Desktop UI:** Java Swing (built with Apache NetBeans — `bibliotecaJogos`, `CadastroPopUp`, `CardJogo`, `CreditosPopUp`)
+- **Database & Persistence:** MySQL + `mysql-connector-j 8.3.0`, DAO pattern (`Jogo.java`, `JogoDAO.java`)
+- **Version Control:** Git & GitHub
+
+### Application Screens
+
+<!-- OPTIONAL: In the GitHub editor, replace this line by pasting (Ctrl+V) 1 or 2 screenshots of the Swing interface -->
+
+### How to Run
+
+1. Install **JDK 21+**, **MySQL Server**, and **Apache NetBeans** (or any Maven-compatible IDE).
+2. Run `bibliotecaJogos_A3_09-06-2026/biblioteca_jogos_DB.sql` in MySQL to create the `db_games` database and `jogos` table.
+3. Update the local MySQL credentials in the database connection class.
+4. Open `bibliotecaJogos_A3_09-06-2026` as a Maven project in NetBeans and run the main class `bibliotecaJogos`.
+
+### Academic Credits
+
+Developed for the **Algorithms and Programming** course — Computer Science, **Universidade Anhembi Morumbi**, advised by **Prof. Emerson dos Santos Paduan**.
+
+**Team (alphabetical order):**
+- Gustavo Betarelli Leite
+- Leonardo Jorge Nobre de Lima
+- Rafaela Souza
+- Thaís de Melo Alexandre Dell'Oso Prado
